@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Regulation World Map
 
-## Getting Started
+Interactive Next.js app for exploring AI-specific legislation, regulations, executive orders, frameworks, guidance, and bills across jurisdictions.
 
-First, run the development server:
+The current dataset is a small verified seed sample. It is not comprehensive and is not legal advice.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Useful checks:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
 
-## Learn More
+## Update the regulation dataset
 
-To learn more about Next.js, take a look at the following resources:
+Seed records live in `src/data/regulations.ts`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+When adding or changing a record:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Verify the source against the original legal instrument or an official government page.
+- Keep `originalUrl`, `sourceUrl`, `sourceType`, and `lastVerified` current.
+- Use ISO date strings such as `2026-05-18`.
+- Add valid `latitude` and `longitude`; records with invalid coordinates are kept in the list but skipped on the globe.
+- Do not add unverified legal claims. Use `status: "unknown"` if status cannot be confirmed.
 
-## Deploy on Vercel
+The `AIRegulation` model is defined in the same file and can be extended when the app moves beyond the MVP.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Future improvements
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Add a database.
+- Add an admin panel.
+- Add a source verification workflow.
+- Add a timeline view.
+- Add country profile pages.
+- Add a comparison table.
+- Add citation and export features.
